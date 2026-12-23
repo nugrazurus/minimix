@@ -1,0 +1,32 @@
+name: MiniMix
+options:
+  bundleIdPrefix: dev.nugra
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MiniMix:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/MiniMix
+      - path: Sources/MiniMixKit
+    info:
+      path: Resources/Info.plist
+    entitlements:
+      path: Resources/MiniMix.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.nugra.minimix
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: false
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: Resources/Info.plist
